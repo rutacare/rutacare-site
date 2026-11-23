@@ -47,11 +47,11 @@ export default function Header() {
                 onMouseLeave={() => setOpen(null)}
               >
                 {item.href ? (
-                  <Link href={item.href} className="link-line text-base font-medium text-ink transition-colors hover:text-primary">
+                  <Link href={item.href} className="link-line text-lg font-bold text-ink transition-colors hover:text-primary">
                     {item.label}
                   </Link>
                 ) : (
-                  <button className={`link-line text-base font-medium text-ink transition-colors hover:text-primary ${isOpen ? "is-active" : ""}`}>
+                  <button className={`link-line text-lg font-bold text-ink transition-colors hover:text-primary ${isOpen ? "is-active" : ""}`}>
                     {item.label}
                   </button>
                 )}
