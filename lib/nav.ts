@@ -42,16 +42,18 @@ export const authorPages: NavLink[] = [
 const p = (href: string) => pages.find((x) => x.href === href)!;
 
 export const nav: NavItem[] = [
-  { label: "Демо", children: [p("/"), p("/home-2"), p("/home-3")] },
   {
     label: "О нас",
-    children: [p("/about"), p("/team"), p("/pricing"), p("/career"), p("/testimonials"), p("/faq")],
+    children: [p("/about"), p("/team"), p("/career"), p("/testimonials"), p("/faq")],
   },
   { label: "Услуги", children: [p("/services"), p("/service-details")] },
   { label: "Варианты ухода", href: "/living-options" },
   { label: "События", children: [p("/events"), p("/event-details")] },
   { label: "Все страницы" }, // мега-меню со всеми страницами
 ];
+
+// Страницы, которые не показываются в меню «Все страницы» и в мобильном меню (сами страницы остаются)
+export const hiddenFromAllPages = ["/", "/home-2", "/home-3", "/shop", "/404-page", "/style-guide", "/cart", "/pricing", "/shop-details"];
 
 // Слаги всех страниц-заготовок (кроме главной)
 // Прочие страницы вне меню

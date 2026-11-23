@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { nav, pages } from "@/lib/nav";
+import { hiddenFromAllPages, nav, pages } from "@/lib/nav";
 import Logo from "./Logo";
 
 function Dropdown({ open, children, wide = false }: { open: boolean; children: React.ReactNode; wide?: boolean }) {
@@ -17,7 +17,7 @@ function Dropdown({ open, children, wide = false }: { open: boolean; children: R
           transition={{ duration: 0.2 }}
           className={`absolute top-full z-50 pt-3 ${wide ? "-left-48" : "left-1/2 -translate-x-1/2"}`}
         >
-          <div className="rounded-lg bg-white p-4 shadow-[0_10px_40px_rgba(31,59,77,0.12)]">{children}</div>
+          <div className="rounded-lg bg-mint p-4 shadow-[0_10px_40px_rgba(169,196,108,0.35)]">{children}</div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -47,11 +47,11 @@ export default function Header() {
                 onMouseLeave={() => setOpen(null)}
               >
                 {item.href ? (
-                  <Link href={item.href} className="link-line text-base text-ink transition-colors hover:text-primary">
+                  <Link href={item.href} className="link-line text-base font-medium text-ink transition-colors hover:text-primary">
                     {item.label}
                   </Link>
                 ) : (
-                  <button className={`link-line text-base text-ink transition-colors hover:text-primary ${isOpen ? "is-active" : ""}`}>
+                  <button className={`link-line text-base font-medium text-ink transition-colors hover:text-primary ${isOpen ? "is-active" : ""}`}>
                     {item.label}
                   </button>
                 )}
@@ -73,7 +73,7 @@ export default function Header() {
                 {item.label === "Все страницы" && (
                   <Dropdown open={isOpen} wide>
                     <ul className="grid w-[600px] grid-flow-col grid-cols-4 grid-rows-6 gap-x-8 gap-y-2">
-                      {pages.filter((x) => x.href !== "/cart").map((c) => (
+                      {pages.filter((x) => !hiddenFromAllPages.includes(x.href)).map((c) => (
                         <li key={c.href}>
                           <Link href={c.href} className={`block whitespace-nowrap text-base hover:text-primary ${c.href === "/" ? "text-primary" : "text-ink"}`}>
                             {c.label}
@@ -89,12 +89,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-6">
-          <Link href="/cart" className="relative text-primary" aria-label="Корзина">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M7 18a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4zM5.2 4l.6 3H21l-2 8H7.3L4.4 2H1v2h2.6z" />
-            </svg>
-            <span className="absolute -right-2 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-ink text-[9px] text-white">0</span>
-          </Link>
           <Link
             href="/contact"
             className="hidden rounded-full bg-primary px-8 py-2.5 text-lg font-medium text-white transition-colors hover:bg-primary-dark sm:inline-flex"
@@ -119,7 +113,7 @@ export default function Header() {
             className="relative overflow-hidden bg-white px-6 lg:hidden"
           >
             <ul className="grid grid-cols-2 gap-2 pb-6">
-              {pages.map((c) => (
+              {pages.filter((x) => !hiddenFromAllPages.includes(x.href)).map((c) => (
                 <li key={c.href}>
                   <Link href={c.href} onClick={() => setMobile(false)} className="text-base text-ink">
                     {c.label}

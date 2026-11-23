@@ -92,7 +92,7 @@ export default function About() {
             radius="50% / 29%"
             delay={0.2}
             className="left-0 top-[190px] h-[360px] w-[233px]"
-            tint="#9fc6c8"
+            tint="var(--c-leaf)"
           />
         </div>
       </div>

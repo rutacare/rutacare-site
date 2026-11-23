@@ -66,7 +66,7 @@ export default function WhyUs() {
   }, []);
 
   return (
-    <section ref={ref} className="bg-slate py-24 text-white md:py-32">
+    <section ref={ref} className="bg-green-dark py-24 text-white md:py-32">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         {/* Заголовок, описание и фото появляются по очереди — каждый, когда доходит до экрана:
             проявляется и чуть поднимается снизу вверх */}
@@ -104,7 +104,7 @@ export default function WhyUs() {
                     </Reveal>
                   </div>
                   {/* кружок с номером; кольцо цвета фона даёт зазор в линии */}
-                  <div className="why-num absolute left-1/2 top-1/2 z-10 hidden h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-dark text-2xl shadow-[0_0_0_24px_var(--c-slate)] lg:flex">
+                  <div className="why-num absolute left-1/2 top-1/2 z-10 hidden h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary-dark text-2xl shadow-[0_0_0_24px_var(--c-green-dark)] lg:flex">
                     {idx + 1}
                   </div>
                 </div>

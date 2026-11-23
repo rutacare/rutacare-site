@@ -25,7 +25,7 @@ export default function Appointment() {
   const [sent, setSent] = useState(false);
 
   return (
-    <section id="appointment" className="bg-slate py-24 text-white md:py-36">
+    <section id="appointment" className="bg-green-dark py-24 text-white md:py-36">
       <div className="mx-auto grid max-w-[1240px] gap-12 px-6 lg:grid-cols-[440px_1fr] lg:gap-24 lg:px-10">
         <div>
           <Reveal y={0} duration={0.6}>

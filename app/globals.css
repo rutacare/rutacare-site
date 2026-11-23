@@ -2,21 +2,24 @@
 
 /*
   ПАЛИТРА САЙТА — меняется только здесь.
-  Сейчас цвета подобраны по видео оригинала.
-  Позже заменим на цвета из Corporate Identity.
+  Цвета — из Corporate Identity (BRAND.md): Meadow Green, Soft Leaf,
+  Warm Peach, Golden Sand, Charcoal Text + их светлые/тёмные оттенки.
 */
 :root {
-  --c-primary: #138f93;        /* бирюзовый: кнопки, акцентные слова, блок «Услуги» */
-  --c-primary-dark: #0f7b7f;   /* бирюзовый при наведении */
-  --c-ink: #1f3b4d;            /* тёмный: заголовки */
-  --c-text: #4a5a66;           /* основной текст */
-  --c-slate: #345f78;          /* тёмный сине-серый: блоки «Почему мы», форма, кнопка «О нас» */
-  --c-accent: #f9b49b;         /* персиковый: акценты, кнопки при наведении, плашки дат */
-  --c-mint: #d4f0f0;           /* светло-мятный: светлые кнопки, блок «События» */
-  --c-mint-soft: #e6f6f6;      /* очень светлый мятный: декоративные круги */
-  --c-surface: #f1f6f6;        /* светло-серый фон: «О нас», отзывы, подвал */
+  --c-primary: #88a84e;        /* Meadow Green: кнопки, акцентные слова, блок «Услуги» */
+  --c-primary-dark: #6f8c3c;   /* Meadow Green темнее: при наведении */
+  --c-ink: #3a3d38;            /* Charcoal Text: заголовки */
+  --c-text: #3a3d38;           /* Charcoal Text: основной текст */
+  --c-slate: #3a3d38;          /* Charcoal Text: тёмные блоки «Почему мы», форма, кнопка «О нас» */
+  --c-accent: #f4a261;         /* Warm Peach: акценты, кнопки при наведении, плашки дат */
+  --c-mint: #e9f0da;           /* светлый оттенок Soft Leaf: светлые кнопки, блок «События» */
+  --c-mint-soft: #f2f6e9;      /* очень светлый оттенок Soft Leaf: декоративные круги */
+  --c-surface: #f9f5ed;        /* кремовый (светлый оттенок Golden Sand): «О нас», отзывы, подвал */
   --c-white: #ffffff;
-  --c-placeholder: #b9d6d7;    /* фон заглушек фото */
+  --c-placeholder: #d8ba85;    /* Golden Sand: фон заглушек фото */
+  --c-leaf: #a9c46c;           /* Soft Leaf: вторая заглушка фото в «О нас» */
+  --c-sand-light: #ecddc2;     /* светлый бежевый (оттенок Golden Sand): блок «Призыв к действию» */
+  --c-green-dark: #50692f;     /* тёмно-зелёный (оттенок Meadow Green): блоки «Почему мы» и форма записи */
 }
 
 @theme inline {
@@ -30,7 +33,12 @@
   --color-mint-soft: var(--c-mint-soft);
   --color-surface: var(--c-surface);
   --color-placeholder: var(--c-placeholder);
+  --color-leaf: var(--c-leaf);
+  --color-sand-light: var(--c-sand-light);
+  --color-green-dark: var(--c-green-dark);
   --font-sans: var(--font-main), system-ui, sans-serif;
+  /* класс font-medium (заголовки, кнопки, меню) = полужирный Nunito 600 */
+  --font-weight-medium: 600;
 }
 
 html {

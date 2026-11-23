@@ -8,7 +8,7 @@ import { Button } from "../ui";
 import Reveal from "../Reveal";
 
 /*
-  Персиковая полоса с призывом записаться (по видео оригинала):
+  Светло-бежевая полоса с призывом записаться (по видео оригинала):
   - сначала проявляется текст: заголовок, абзац, кнопка — по очереди, с лёгким подъёмом;
   - затем круглые фото заезжают с краёв экрана внутрь, по пути вырастая из маленьких до полного размера;
     верхние круги чуть раньше нижних;
@@ -50,7 +50,7 @@ export default function CallToAction() {
     // Появление запускается, когда в экран попадает сам блок (круги в начале сдвинуты за его край).
     <motion.section
       ref={ref}
-      className="relative overflow-hidden bg-accent py-32 md:py-40"
+      className="relative overflow-hidden bg-sand-light py-32 md:py-40"
       initial="hidden"
       whileInView="shown"
       viewport={{ once: true, amount: 0.3 }}
