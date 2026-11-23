@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+  ПАЛИТРА САЙТА — меняется только здесь.
+  Сейчас цвета подобраны по видео оригинала.
+  Позже заменим на цвета из Corporate Identity.
+*/
+:root {
+  --c-primary: #138f93;        /* бирюзовый: кнопки, акцентные слова, блок «Услуги» */
+  --c-primary-dark: #0f7b7f;   /* бирюзовый при наведении */
+  --c-ink: #1f3b4d;            /* тёмный: заголовки */
+  --c-text: #4a5a66;           /* основной текст */
+  --c-slate: #345f78;          /* тёмный сине-серый: блоки «Почему мы», форма, кнопка «О нас» */
+  --c-accent: #f9b49b;         /* персиковый: акценты, кнопки при наведении, плашки дат */
+  --c-mint: #d4f0f0;           /* светло-мятный: светлые кнопки, блок «События» */
+  --c-mint-soft: #e6f6f6;      /* очень светлый мятный: декоративные круги */
+  --c-surface: #f1f6f6;        /* светло-серый фон: «О нас», отзывы, подвал */
+  --c-white: #ffffff;
+  --c-placeholder: #b9d6d7;    /* фон заглушек фото */
+}
+
+@theme inline {
+  --color-primary: var(--c-primary);
+  --color-primary-dark: var(--c-primary-dark);
+  --color-ink: var(--c-ink);
+  --color-text: var(--c-text);
+  --color-slate: var(--c-slate);
+  --color-accent: var(--c-accent);
+  --color-mint: var(--c-mint);
+  --color-mint-soft: var(--c-mint-soft);
+  --color-surface: var(--c-surface);
+  --color-placeholder: var(--c-placeholder);
+  --font-sans: var(--font-main), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--c-white);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Декоративные светлые круги: медленно увеличиваются и уменьшаются в диаметре */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.85);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+.breathe {
+  animation: breathe 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .breathe {
+    animation: none;
+  }
+}
+
+/*
+  Большая капля в блоке «Услуги».
+  --k (0…1) задаёт GSAP при прокрутке: 0 — круг, 1 — острый угол заострён полностью.
+*/
+@property --k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* Подчёркивание, которое вырастает слева направо при наведении (везде на сайте).
+   .is-active — линия показана постоянно (например, открытый пункт меню). */
+.link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  transition: background-size 0.35s ease-out;
+}
+.link-line:hover,
+.link-line.is-active {
+  background-size: 100% 2px;
+}
+
+/* Плавная смена формы капель (острый угол переезжает) */
+.shape {
+  transition: border-radius 0.5s ease-in-out;
+}
