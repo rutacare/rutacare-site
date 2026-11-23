@@ -62,18 +62,16 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-3">
               <Icon d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z" />
-              <a href="#" className="link-line">Номер телефона</a>
+              <a href="tel:+48889623970" className="link-line">+48 889 623 970</a>
             </li>
             <li className="flex items-center gap-3">
               <Icon d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4.2l-8 5-8-5V6l8 5 8-5z" />
-              <a href="#" className="link-line">Email компании</a>
+              <a href="mailto:info@rutacare.pl" className="link-line">info@rutacare.pl</a>
             </li>
           </ul>
           <div className="mt-7 flex gap-4">
             <Social label="Facebook" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" />
             <Social label="Instagram" d="M12 8a4 4 0 100 8 4 4 0 000-8zm6-3H6a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V6a1 1 0 00-1-1zm-6 13a6 6 0 110-12 6 6 0 010 12zm5-11a1 1 0 110-2 1 1 0 010 2z" />
-            <Social label="Twitter" d="M22 5.9c-.7.3-1.5.5-2.3.6.8-.5 1.5-1.3 1.8-2.2-.8.5-1.7.8-2.6 1A4 4 0 0012 8.9 11.4 11.4 0 013.4 4.6a4 4 0 001.2 5.4c-.6 0-1.3-.2-1.8-.5a4 4 0 003.2 4 4 4 0 01-1.8.1 4 4 0 003.8 2.8A8 8 0 012 18a11.4 11.4 0 0017.6-10v-.5c.9-.6 1.6-1.4 2.4-2.1z" />
-            <Social label="Dribbble" d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.6 4.6a8 8 0 011.4 4.6c-2-.4-4-.4-5.8-.1l-.6-1.4c2-.8 3.8-1.8 5-3.1zM12 4c2 0 3.8.7 5.2 1.9-1.1 1.2-2.7 2.1-4.6 2.8A40 40 0 009.5 4.4 8 8 0 0112 4zM7.6 5.3a38 38 0 013.1 4.2c-2.4.7-5 1-6.5 1A8 8 0 017.6 5.3zM4 12v-.1c1.8 0 4.7-.3 7.5-1.2l.6 1.2c-3.1 1-5.4 3.2-6.6 5.1A8 8 0 014 12zm8 8a8 8 0 01-4.9-1.7c1-1.8 3-3.7 5.8-4.6.8 2 1.4 4.2 1.7 5.9-.8.3-1.7.4-2.6.4zm4.4-1.4a35 35 0 00-1.6-5.4c1.6-.2 3.4-.1 5 .3a8 8 0 01-3.4 5.1z" />
           </div>
         </Reveal>
 
@@ -112,10 +110,7 @@ export default function Footer() {
         </Reveal>
       </div>
       <Reveal y={20} duration={0.6} delay={0.4} className="pb-10 text-center text-sm leading-6">
-        © Название компании. Все права защищены.{" "}
-        <Link href="/licensing" className="link-line text-primary">
-          Лицензия
-        </Link>
+        © RutaCare. Все права защищены.
       </Reveal>
     </footer>
   );
