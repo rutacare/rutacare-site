@@ -21,18 +21,21 @@ const slides = [
     title: "Услуга 1: название",
     text: "Описание услуги: 2–3 предложения о том, что входит в эту услугу и чем она помогает подопечному и его семье.",
     photo: "Сиделка и пожилая женщина общаются",
+    src: "/photos/service-1-talk.png",
   },
   {
     tag: "Категория услуги",
     title: "Услуга 2: название",
     text: "Описание услуги: 2–3 предложения о том, что входит в эту услугу и чем она помогает подопечному и его семье.",
     photo: "Сиделка помогает пожилому мужчине",
+    src: "/photos/service-2-garden.png",
   },
   {
     tag: "Категория услуги",
     title: "Услуга 3: название",
     text: "Описание услуги: 2–3 предложения о том, что входит в эту услугу и чем она помогает подопечному и его семье.",
     photo: "Пожилой человек улыбается в домашней обстановке",
+    src: "/photos/service-3-exercise.png",
   },
 ];
 
@@ -98,7 +101,7 @@ export default function Services() {
                   animate={{ opacity: 1, x: 0, clipPath: "inset(0 0% 0 0)", transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
                   exit={{ opacity: 0, transition: { duration: 0.35 } }}
                 >
-                  <Photo note={s.photo} tone="dark" className="h-full w-full" />
+                  <Photo note={s.photo} src={s.src} sizes="(max-width: 640px) 100vw, 530px" tone="dark" className="h-full w-full" />
                 </motion.div>
               </AnimatePresence>
             </div>

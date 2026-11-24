@@ -10,6 +10,7 @@ import Image from "next/image";
 export default function Photo({
   note,
   src,
+  sizes = "(max-width: 640px) 200px, 300px",
   className = "",
   style,
   tone = "light",
@@ -18,6 +19,8 @@ export default function Photo({
 }: {
   note: string;
   src?: string;
+  /** какой ширины фото на экране — чтобы Next.js выбрал нужный размер */
+  sizes?: string;
   className?: string;
   style?: CSSProperties;
   tone?: "light" | "dark";
@@ -32,7 +35,7 @@ export default function Photo({
         className={`relative overflow-hidden ${className}`}
         style={style}
       >
-        <Image src={src} alt={note} fill sizes="(max-width: 640px) 200px, 300px" className="object-cover" />
+        <Image src={src} alt={note} fill sizes={sizes} className="object-cover" />
       </div>
     );
   }
