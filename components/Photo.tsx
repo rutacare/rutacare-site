@@ -1,12 +1,15 @@
 import type { CSSProperties, MouseEventHandler } from "react";
+import Image from "next/image";
 
 /**
- * Временная заглушка вместо фото.
+ * Фото в фигуре. Пока `src` не задан — временная заглушка.
+ * `src` — путь к фото в папке public (например /photos/hero-woman-tea.png): фото заполняет фигуру целиком.
  * `note` — подсказка, какое фото потом поставить на это место.
  * Форма задаётся через className / style (border-radius, clip-path).
  */
 export default function Photo({
   note,
+  src,
   className = "",
   style,
   tone = "light",
@@ -14,12 +17,25 @@ export default function Photo({
   onMouseLeave,
 }: {
   note: string;
+  src?: string;
   className?: string;
   style?: CSSProperties;
   tone?: "light" | "dark";
   onMouseEnter?: MouseEventHandler<HTMLDivElement>;
   onMouseLeave?: MouseEventHandler<HTMLDivElement>;
 }) {
+  if (src) {
+    return (
+      <div
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        className={`relative overflow-hidden ${className}`}
+        style={style}
+      >
+        <Image src={src} alt={note} fill sizes="(max-width: 640px) 200px, 300px" className="object-cover" />
+      </div>
+    );
+  }
   return (
     <div
       onMouseEnter={onMouseEnter}

@@ -100,7 +100,8 @@ export async function proxy(request: NextRequest) {
   return gatePage(next, wrong);
 }
 
-// Не трогаем служебные файлы Next.js и логотип, который нужен самой странице входа.
+// Не трогаем служебные файлы Next.js, логотип (нужен самой странице входа) и папку фото
+// (из неё Next.js сам берёт фото, чтобы уменьшить их перед показом; решение пользователя 24.11.2026).
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|logo/).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|logo/|photos/).*)"],
 };

@@ -12,32 +12,36 @@ import { dropRadius, useCornerSpin, type Corner } from "@/lib/useCornerSpin";
   мышку убрали — капля возвращается в исходную форму.
 */
 
-const photos: { note: string; box: string; corner: Corner; delay: number }[] = [
+const photos: { note: string; src: string; box: string; corner: Corner; delay: number }[] = [
   {
     note: "Крупный портрет улыбающейся пожилой женщины",
+    src: "/photos/hero-woman-tea.png",
     box: "right-0 top-0 h-[300px] w-[300px]",
     corner: 2, // острый угол: правый нижний
     delay: 0.1,
   },
   {
     note: "Пожилой человек отдыхает (у окна, на природе)",
+    src: "/photos/hero-caregiver-man.png",
     box: "left-0 top-[220px] h-[200px] w-[200px]",
     corner: 3, // левый нижний
     delay: 0.25,
   },
   {
     note: "Пожилая пара вместе, радостный момент",
+    src: "/photos/hero-caregiver-woman.png",
     box: "right-[35px] top-[315px] h-[235px] w-[235px]",
     corner: 0, // левый верхний
     delay: 0.4,
   },
 ];
 
-function Drop({ note, corner }: { note: string; corner: Corner }) {
+function Drop({ note, src, corner }: { note: string; src: string; corner: Corner }) {
   const spin = useCornerSpin(corner);
   return (
     <Photo
       note={note}
+      src={src}
       className="shape h-full w-full"
       style={{ borderRadius: dropRadius(spin.corner, "12%") }}
       onMouseEnter={spin.onMouseEnter}
@@ -93,7 +97,7 @@ export default function Hero() {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               transition={{ duration: 1.2, delay: p.delay, ease: [0.22, 1, 0.36, 1] }}
             >
-              <Drop note={p.note} corner={p.corner} />
+              <Drop note={p.note} src={p.src} corner={p.corner} />
             </motion.div>
           ))}
         </div>
