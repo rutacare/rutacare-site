@@ -2,11 +2,11 @@ import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
 import About from "@/components/sections/About";
 import CallToAction from "@/components/sections/CallToAction";
-import Stats from "@/components/sections/Stats";
+// временно скрыт: import Stats from "@/components/sections/Stats";
 import WhyUs from "@/components/sections/WhyUs";
-import Events from "@/components/sections/Events";
-import Testimonials from "@/components/sections/Testimonials";
-import Blog from "@/components/sections/Blog";
+// временно скрыт: import Events from "@/components/sections/Events";
+// временно скрыт: import Testimonials from "@/components/sections/Testimonials";
+// временно скрыт: import Blog from "@/components/sections/Blog";
 import Appointment from "@/components/sections/Appointment";
 
 export default function Home() {
@@ -16,11 +16,11 @@ export default function Home() {
       <Services />
       <About />
       <CallToAction />
-      <Stats />
+      {/* временно скрыт: <Stats /> */}
       <WhyUs />
-      <Events />
-      <Testimonials />
-      <Blog />
+      {/* временно скрыт: <Events /> */}
+      {/* временно скрыт: <Testimonials /> */}
+      {/* временно скрыт: <Blog /> */}
       <Appointment />
     </>
   );

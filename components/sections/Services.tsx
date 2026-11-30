@@ -8,6 +8,7 @@ import { dropRadius, useCornerSpin } from "@/lib/useCornerSpin";
 import Photo from "../Photo";
 import { Button, Eyebrow } from "../ui";
 import Reveal from "../Reveal";
+import { services } from "@/lib/services";
 
 /*
   Блок «Услуги»: бирюзовый фон, слайдер.
@@ -15,29 +16,8 @@ import Reveal from "../Reveal";
   Слайды сменяются плавным затуханием (Framer Motion).
 */
 
-const slides = [
-  {
-    tag: "Категория услуги",
-    title: "Услуга 1: название",
-    text: "Описание услуги: 2–3 предложения о том, что входит в эту услугу и чем она помогает подопечному и его семье.",
-    photo: "Сиделка и пожилая женщина общаются",
-    src: "/photos/service-1-talk.png",
-  },
-  {
-    tag: "Категория услуги",
-    title: "Услуга 2: название",
-    text: "Описание услуги: 2–3 предложения о том, что входит в эту услугу и чем она помогает подопечному и его семье.",
-    photo: "Сиделка помогает пожилому мужчине",
-    src: "/photos/service-2-garden.png",
-  },
-  {
-    tag: "Категория услуги",
-    title: "Услуга 3: название",
-    text: "Описание услуги: 2–3 предложения о том, что входит в эту услугу и чем она помогает подопечному и его семье.",
-    photo: "Пожилой человек улыбается в домашней обстановке",
-    src: "/photos/service-3-exercise.png",
-  },
-];
+// Данные слайдов — общие с подстраницами услуг
+const slides = services;
 
 function Arrow({ dir }: { dir: "left" | "right" }) {
   return (
@@ -74,8 +54,8 @@ export default function Services() {
   const s = slides[i];
 
   return (
-    <section ref={sectionRef} className="relative z-10 bg-primary pb-24 text-white">
-      <div className="mx-auto max-w-[1240px] px-6 pt-20 lg:px-10">
+    <section ref={sectionRef} id="services" className="relative z-10 bg-primary pb-16 text-white">
+      <div className="mx-auto max-w-[1240px] px-6 pt-14 lg:px-10">
         {/* Надпись и заголовок выезжают слева при прокрутке к блоку */}
         <Reveal x={-90} duration={1.1}>
           <Eyebrow dot="accent">Наши услуги</Eyebrow>
@@ -131,18 +111,18 @@ export default function Services() {
               animate={{ opacity: 1, x: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
               exit={{ opacity: 0, transition: { duration: 0.35 } }}
             >
-              {/* Надпись над названием при наведении подчёркивается */}
-              <Link href="/services" className="link-line mb-4 inline-block text-base uppercase tracking-wide">
-                {s.tag}
+              {/* Надпись над названием: «Варианты ухода», ведёт туда же, куда «Варианты ухода» в подвале; при наведении подчёркивается */}
+              <Link href="/care-options" className="link-line mb-4 inline-block text-base uppercase tracking-wide">
+                Варианты ухода
               </Link>
-              {/* Название услуги при наведении становится персиковым */}
+              {/* Название услуги ведёт на подстраницу услуги (дублирует «Подробнее»), при наведении становится персиковым */}
               <h3 className="text-[38px] font-medium md:text-[50px]">
-                <Link href="/service-details" className="transition-colors duration-300 hover:text-accent">
+                <Link href={s.href} className="transition-colors duration-300 hover:text-accent">
                   {s.title}
                 </Link>
               </h3>
               <p className="mt-5 max-w-[520px] text-lg leading-relaxed text-white/90">{s.text}</p>
-              <Button href="/service-details" variant="accent" className="mt-10">Подробнее</Button>
+              <Button href={s.href} variant="accent" className="mt-10">Подробнее</Button>
             </motion.div>
           </AnimatePresence>
         </div>

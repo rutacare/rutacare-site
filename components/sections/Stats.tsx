@@ -23,7 +23,7 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="bg-white py-24 md:py-32">
+    <section className="bg-white py-16 md:py-20">
       <div className="mx-auto grid max-w-[1240px] items-center gap-16 px-6 lg:grid-cols-[525px_1fr] lg:gap-20 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}

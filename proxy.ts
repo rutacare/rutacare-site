@@ -102,6 +102,7 @@ export async function proxy(request: NextRequest) {
 
 // Не трогаем служебные файлы Next.js, логотип (нужен самой странице входа) и папку фото
 // (из неё Next.js сам берёт фото, чтобы уменьшить их перед показом; решение пользователя 24.11.2026).
+// Анкеты /anketa и /ankieta открыты всем без кода — по ним кандидатки заполняют анкеты (30.11.2026).
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|logo/|photos/).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|logo/|photos/|anketa|ankieta).*)"],
 };

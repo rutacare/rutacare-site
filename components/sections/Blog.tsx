@@ -34,7 +34,7 @@ const smallRadius = "32px 0 64px 0";
 
 export default function Blog() {
   return (
-    <section className="bg-white py-24 md:py-32">
+    <section className="bg-white py-16 md:py-20">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <Reveal className="text-center">
           <Eyebrow className="justify-center text-primary">Из блога</Eyebrow>

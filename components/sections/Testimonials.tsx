@@ -26,7 +26,7 @@ export default function Testimonials() {
   const r = reviews[i];
 
   return (
-    <section className="bg-surface py-24 md:py-32">
+    <section className="bg-surface py-16 md:py-20">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <Reveal y={40}>
           <AnimatePresence mode="wait" initial={false}>

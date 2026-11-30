@@ -56,7 +56,7 @@ export default function Hero() {
       {/* декоративный круг справа снизу */}
       <div className="pointer-events-none breathe absolute -right-20 bottom-0 h-56 w-56 rounded-full bg-mint-soft" />
 
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-6 pb-40 pt-10 lg:grid-cols-[1fr_520px] lg:px-10 lg:pb-24 lg:pt-4">
+      <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-6 pb-28 pt-10 lg:grid-cols-[1fr_520px] lg:px-10 lg:pb-16 lg:pt-4">
         <div>
           {/* Текст при открытии страницы выезжает слева */}
           <motion.h1

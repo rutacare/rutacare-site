@@ -6,9 +6,9 @@ import Reveal from "../Reveal";
 
 /*
   Форма записи (по видео оригинала):
-  - слева: надпись с персиковой точкой, крупный заголовок (вторая часть персиковая), абзац;
-  - справа: поля только с нижней линией, подписи светло-мятные; большое поле «Сообщение»;
-  - мятная кнопка-пилюля.
+  - слева: надпись с зелёной точкой, крупный заголовок (вторая часть зелёная), абзац;
+  - справа: поля только с нижней линией, подписи тёмные; большое поле «Сообщение»;
+  - тёмная кнопка-пилюля.
   Появление (по кадрам видео):
   - надпись — просто проявляется на месте, первой;
   - заголовок — выезжает слева (~40px) и проявляется;
@@ -19,25 +19,26 @@ import Reveal from "../Reveal";
 */
 
 const field =
-  "w-full border-0 border-b border-white/60 bg-transparent px-7 py-4 text-lg text-white placeholder:text-mint outline-none transition-colors focus:border-accent";
+  "w-full border-0 border-b border-ink/40 bg-transparent px-7 py-4 text-lg text-ink placeholder:text-ink/80 outline-none transition-colors focus:border-primary";
 
-export default function Appointment() {
+// bgClass — фон блока (по умолчанию светло-бежевый; на «О нас» — светло-зелёный bg-mint)
+export default function Appointment({ bgClass = "bg-sand-light" }: { bgClass?: string }) {
   const [sent, setSent] = useState(false);
 
   return (
-    <section id="appointment" className="bg-green-dark py-24 text-white md:py-36">
-      <div className="mx-auto grid max-w-[1240px] gap-12 px-6 lg:grid-cols-[440px_1fr] lg:gap-24 lg:px-10">
+    <section id="appointment" className={`${bgClass} py-16 text-ink md:py-20`}>
+      <div className="mx-auto grid max-w-[1240px] gap-12 px-6 lg:grid-cols-[440px_1fr] lg:gap-12 lg:px-10">
         <div>
           <Reveal y={0} duration={0.6}>
-            <Eyebrow dot="accent">Запись</Eyebrow>
+            <Eyebrow>Запись</Eyebrow>
           </Reveal>
           <Reveal x={-40} duration={0.8} delay={0.1}>
             <h2 className="text-[38px] font-medium leading-[1.2] md:text-[52px]">
-              Заголовок формы <span className="text-accent">с акцентом</span>
+              Давайте <span className="text-primary">подберём уход вместе</span>
             </h2>
           </Reveal>
           <Reveal x={-20} duration={0.8} delay={0.6}>
-            <p className="mt-10 max-w-[440px] text-lg leading-relaxed text-white">
+            <p className="mt-10 max-w-[440px] text-lg leading-relaxed text-ink/80">
               1–2 предложения: пригласите оставить заявку, и вы свяжетесь с человеком.
             </p>
           </Reveal>
@@ -50,7 +51,7 @@ export default function Appointment() {
           }}
         >
           <Reveal x={15} duration={0.8} delay={0.1}>
-            <div className="grid gap-x-8 gap-y-10 sm:grid-cols-2">
+            <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
               <input className={field} placeholder="Имя и фамилия" name="name" />
               <input className={field} placeholder="Email" name="email" type="email" />
               <input className={field} placeholder="Телефон" name="phone" />
@@ -58,14 +59,14 @@ export default function Appointment() {
             </div>
           </Reveal>
           <Reveal x={15} duration={0.8}>
-            <textarea className={`${field} mt-10 h-[190px] resize-y`} placeholder="Сообщение" name="message" />
+            <textarea className={`${field} mt-6 block h-[154px] resize-y`} placeholder="Сообщение" name="message" />
             <button
               type="submit"
-              className="mt-16 rounded-full bg-mint px-10 py-3 text-lg font-medium text-ink transition-colors hover:bg-accent"
+              className="mt-[60px] rounded-full bg-slate px-10 py-2.5 text-lg font-medium text-white transition-colors hover:bg-accent hover:text-ink"
             >
               Отправить
             </button>
-            {sent && <p className="mt-4 text-base text-accent">Отправка на почту пока не подключена.</p>}
+            {sent && <p className="mt-4 text-base text-ink">Отправка на почту пока не подключена.</p>}
           </Reveal>
         </form>
       </div>

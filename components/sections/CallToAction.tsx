@@ -16,13 +16,13 @@ import Reveal from "../Reveal";
     и догоняют прокрутку с плавной задержкой — после остановки ещё немного доезжают (GSAP ScrollTrigger).
 */
 
-const circles = [
-  { pos: "left-[3%] top-[12%] h-[142px] w-[142px]", side: -1, order: 0, drift: 40, note: "Портрет пожилого человека" },
-  { pos: "left-[11%] top-[42%] h-[89px] w-[89px]", side: -1, order: 1, drift: -30, note: "Момент ухода" },
-  { pos: "left-[1%] bottom-[6%] h-[178px] w-[178px]", side: -1, order: 2, drift: 50, note: "Сиделка и подопечный" },
-  { pos: "right-[7%] top-[8%] h-[178px] w-[178px]", side: 1, order: 0, drift: 45, note: "Радостный момент" },
-  { pos: "right-[1%] top-[46%] h-[142px] w-[142px]", side: 1, order: 1, drift: -35, note: "Помощь дома" },
-  { pos: "right-[10%] bottom-[8%] h-[89px] w-[89px]", side: 1, order: 2, drift: 30, note: "Прогулка" },
+const circles: { pos: string; side: number; order: number; drift: number; note: string; src?: string }[] = [
+  { pos: "left-[3%] top-[12%] h-[142px] w-[142px]", side: -1, order: 0, drift: 40, note: "Портрет пожилого человека", src: "/photos/cta-portrait.png" },
+  { pos: "left-[11%] top-[42%] h-[89px] w-[89px]", side: -1, order: 1, drift: -30, note: "Момент ухода", src: "/photos/cta-care.png" },
+  { pos: "left-[1%] bottom-[6%] h-[178px] w-[178px]", side: -1, order: 2, drift: 50, note: "Сиделка и подопечный", src: "/photos/cta-caregiver-man.png" },
+  { pos: "right-[7%] top-[8%] h-[178px] w-[178px]", side: 1, order: 0, drift: 45, note: "Радостный момент", src: "/photos/cta-joy.png" },
+  { pos: "right-[1%] top-[46%] h-[142px] w-[142px]", side: 1, order: 1, drift: -35, note: "Помощь дома", src: "/photos/cta-help-home.png" },
+  { pos: "right-[10%] bottom-[8%] h-[89px] w-[89px]", side: 1, order: 2, drift: 30, note: "Прогулка", src: "/photos/cta-bench.png" },
 ];
 
 export default function CallToAction() {
@@ -71,7 +71,7 @@ export default function CallToAction() {
         >
           {/* внутренний слой «плавает» при прокрутке */}
           <div className="cta-float h-full w-full" data-drift={c.drift}>
-            <Photo note={c.note} className="h-full w-full rounded-full" />
+            <Photo note={c.note} src={c.src} sizes="180px" className="h-full w-full rounded-full" />
           </div>
         </motion.div>
       ))}

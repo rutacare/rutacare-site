@@ -2,7 +2,8 @@
 // Главная — "/", остальные пока пустые.
 
 export type NavLink = { label: string; href: string };
-export type NavItem = { label: string; href?: string; children?: NavLink[] };
+// shift — на сколько пикселей вправо сдвинуто выпадающее окошко
+export type NavItem = { label: string; href?: string; children?: NavLink[]; shift?: number };
 
 export const pages: NavLink[] = [
   { label: "Главная 1", href: "/" },
@@ -13,7 +14,7 @@ export const pages: NavLink[] = [
   { label: "Детали услуги", href: "/service-details" },
   { label: "Команда", href: "/team" },
   { label: "Детали сотрудника", href: "/team-details" },
-  { label: "Варианты ухода", href: "/living-options" },
+  { label: "Варианты ухода", href: "/care-options" },
   { label: "Отзывы", href: "/testimonials" },
   { label: "Карьера", href: "/career" },
   { label: "Детали вакансии", href: "/career-details" },
@@ -39,25 +40,33 @@ export const authorPages: NavLink[] = [
   { label: "Автор отзыва 3", href: "/author-3" },
 ];
 
+// Подстраницы услуг (в меню «Услуги»)
+export const servicePages: NavLink[] = [
+  { label: "Пакет Light", href: "/service-1" },
+  { label: "Пакет Light Plus", href: "/service-2" },
+  { label: "Пакет Maximum", href: "/service-3" },
+  { label: "Пакет Max Plus", href: "/service-4" },
+];
+
+// Страница «Принципы» (в меню не показывается)
+export const principlesPage: NavLink = { label: "Принципы", href: "/principles" };
+
 const p = (href: string) => pages.find((x) => x.href === href)!;
 
 export const nav: NavItem[] = [
-  {
-    label: "О нас",
-    children: [p("/about"), p("/team"), p("/career"), p("/testimonials"), p("/faq")],
-  },
-  { label: "Услуги", children: [p("/services"), p("/service-details")] },
-  { label: "Варианты ухода", href: "/living-options" },
-  { label: "События", children: [p("/events"), p("/event-details")] },
-  { label: "Все страницы" }, // мега-меню со всеми страницами
+  { label: "О нас", href: "/about" }, // без выпадающего списка — сразу на страницу «О нас»
+  { label: "Услуги", href: "/#services", children: [...servicePages, p("/care-options")], shift: 20 },
+  { label: "Принципы и ценности", href: "/#about" },
+  { label: "Почему мы", href: "/#why-us" }, // ведёт к блоку на главной; «Портфолио» из меню убрано 30.11
 ];
 
-// Страницы, которые не показываются в меню «Все страницы» и в мобильном меню (сами страницы остаются)
-export const hiddenFromAllPages = ["/", "/home-2", "/home-3", "/shop", "/404-page", "/style-guide", "/cart", "/pricing", "/shop-details"];
+// Мобильное меню строится из nav (как шапка на компьютере) — отдельного списка страниц для него нет.
 
 // Слаги всех страниц-заготовок (кроме главной)
 // Прочие страницы вне меню
 export const extraPages: NavLink[] = [{ label: "Лицензия", href: "/licensing" }];
 
-export const stubPages = [...pages, ...authorPages, ...extraPages].filter((x) => x.href !== "/");
+// Подстраницы услуг — настоящие страницы (app/service-1…4), не заготовки
+// «Контакты», «О нас», «Варианты ухода», FAQ — настоящие страницы (app/contact, app/about, app/care-options, app/faq), не заготовки
+export const stubPages = [...pages, ...authorPages, principlesPage, ...extraPages].filter((x) => x.href !== "/" && x.href !== "/contact" && x.href !== "/about" && x.href !== "/care-options" && x.href !== "/faq");
 export const stubSlugs = stubPages.map((x) => x.href.slice(1));

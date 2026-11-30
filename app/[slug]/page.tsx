@@ -16,7 +16,7 @@ export default async function StubPage({ params }: { params: Promise<{ slug: str
   if (!page) notFound();
 
   return (
-    <section className="bg-surface py-32 text-center">
+    <section className="bg-surface py-20 text-center">
       <div className="mx-auto max-w-[640px] px-6">
         <h1 className="text-[40px] font-medium text-ink md:text-[52px]">{page.label}</h1>
         <p className="mt-6 text-lg text-primary">Страница в разработке</p>

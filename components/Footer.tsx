@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Logo from "./Logo";
 import Reveal from "./Reveal";
@@ -12,16 +13,13 @@ import Reveal from "./Reveal";
 */
 
 const quick = [
-  { label: "Главная", href: "/" },
   { label: "О нас", href: "/about" },
-  { label: "Цены", href: "/pricing" },
-  { label: "События", href: "/events" },
+  { label: "Контакты", href: "/contact" },
 ];
 const useful = [
-  { label: "Услуги", href: "/services" },
-  { label: "Варианты ухода", href: "/living-options" },
-  { label: "Контакты", href: "/contact" },
-  { label: "Блог", href: "/blog" },
+  { label: "Услуги", href: "/#services" }, // к блоку «Наши услуги» на главной, как в шапке
+  { label: "Варианты ухода", href: "/care-options" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 function Social({ label, d }: { label: string; d: string }) {
@@ -49,13 +47,13 @@ function Icon({ d }: { d: string }) {
 export default function Footer() {
   return (
     <footer className="bg-surface">
-      <div className="mx-auto grid max-w-[1240px] gap-10 px-6 pb-10 pt-20 md:grid-cols-2 lg:grid-cols-[1.4fr_0.6fr_0.7fr_1.2fr] lg:px-10">
+      <div className="mx-auto grid max-w-[1240px] gap-10 px-6 pb-10 pt-20 md:grid-cols-2 lg:grid-cols-[repeat(4,auto)] lg:justify-between lg:px-10">
         <Reveal y={20} duration={0.6}>
           <Logo size="lg" />
-          <p className="mt-5 max-w-[320px] text-base leading-relaxed">
+          <p className="mt-[22px] max-w-[310px] text-base leading-6">
             Одно-два предложения о компании: кто вы и чем помогаете семьям.
           </p>
-          <ul className="mt-6 space-y-3 text-base">
+          <ul className="mt-[30px] space-y-4 text-base">
             <li className="flex items-center gap-3">
               <Icon d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 2.2l6 2v11.6l-6-2V6.2z" />
               Адрес офиса
@@ -69,15 +67,15 @@ export default function Footer() {
               <a href="mailto:info@rutacare.pl" className="link-line">info@rutacare.pl</a>
             </li>
           </ul>
-          <div className="mt-7 flex gap-4">
+          <div className="mt-8 flex gap-5">
             <Social label="Facebook" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z" />
             <Social label="Instagram" d="M12 8a4 4 0 100 8 4 4 0 000-8zm6-3H6a1 1 0 00-1 1v12a1 1 0 001 1h12a1 1 0 001-1V6a1 1 0 00-1-1zm-6 13a6 6 0 110-12 6 6 0 010 12zm5-11a1 1 0 110-2 1 1 0 010 2z" />
           </div>
         </Reveal>
 
         <Reveal y={20} duration={0.6} delay={0.1}>
-          <h4 className="mb-6 text-xl font-medium text-primary">Быстрые ссылки</h4>
-          <ul className="space-y-3 text-base">
+          <h4 className="mb-[22px] flex h-14 items-center whitespace-nowrap text-xl font-medium text-primary">Быстрые ссылки</h4>
+          <ul className="space-y-4 text-base">
             {quick.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="link-line">{l.label}</Link>
@@ -86,8 +84,8 @@ export default function Footer() {
           </ul>
         </Reveal>
         <Reveal y={20} duration={0.6} delay={0.2}>
-          <h4 className="mb-6 text-xl font-medium text-primary">Полезные ссылки</h4>
-          <ul className="space-y-3 text-base">
+          <h4 className="mb-[22px] flex h-14 items-center whitespace-nowrap text-xl font-medium text-primary">Полезные ссылки</h4>
+          <ul className="space-y-4 text-base">
             {useful.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="link-line">{l.label}</Link>
@@ -96,21 +94,24 @@ export default function Footer() {
           </ul>
         </Reveal>
         <Reveal y={20} duration={0.6} delay={0.3}>
-          <h4 className="mb-6 text-xl font-medium text-primary">Часы работы</h4>
-          <p className="text-base text-primary">Часы и дни работы</p>
-          <p className="mt-4 max-w-[320px] text-base leading-relaxed">
+          {/* Текст — на уровне первых ссылок («Главная», «Услуги»); пустой блок сверху = высота заголовков соседних колонок.
+              Кнопка — ниже, на уровне кружков Facebook / Instagram в левой колонке (на компьютере). */}
+          <div className="mb-[22px] hidden h-14 lg:block" />
+          <p className="max-w-[300px] text-base leading-6">
             Короткий призыв связаться: 1–2 предложения о том, как вы поможете.
           </p>
           <Link
             href="/contact"
-            className="mt-6 inline-flex rounded-full bg-primary px-8 py-2.5 text-lg font-medium text-white transition-colors hover:bg-primary-dark"
+            className="mt-8 inline-flex whitespace-nowrap rounded-full bg-primary px-10 py-2.5 text-lg font-medium text-white transition-colors hover:bg-primary-dark lg:mt-[163px]"
           >
-            Позвонить нам
+            Позвони нам сегодня
           </Link>
         </Reveal>
       </div>
-      <Reveal y={20} duration={0.6} delay={0.4} className="pb-10 text-center text-sm leading-6">
-        © RutaCare. Все права защищены.
+      <Reveal y={20} duration={0.6} delay={0.4} className="flex items-center justify-center gap-2 pb-10 text-sm leading-6">
+        {/* знак без надписи — слой Dark_icon из мастер-файла логотипа */}
+        <Image src="/logo/ruta-care-icon-dark.svg" alt="" width={25} height={24} />
+        RutaCare 2026
       </Reveal>
     </footer>
   );

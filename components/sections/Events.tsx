@@ -22,7 +22,7 @@ const events = Array.from({ length: 4 }, (_, i) => ({
 
 export default function Events() {
   return (
-    <section className="bg-mint py-24 md:py-32">
+    <section className="bg-mint py-16 md:py-20">
       <div className="mx-auto max-w-[1240px] px-6 lg:px-10">
         <Reveal>
           <Eyebrow className="text-ink">Ближайшие события</Eyebrow>
